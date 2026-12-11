@@ -1,0 +1,20 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "timezone": "Asia/Tokyo",
+  "schedule": ["* * 1 * *"],
+  "updateNotScheduled": false,
+  "prHourlyLimit": 3,
+  "separateMajorMinor": false,
+  "groupSingleUpdates": true,
+  "packageRules": [{
+    "matchManagers": ["pixi"],
+    "groupName": "Pixi dependencies",
+    "groupSlug": "pixi"
+  }, {
+    "matchManagers": ["github-actions"],
+    "groupName": "GitHub Actions dependencies",
+    "groupSlug": "github-actions",
+    "automerge": true,
+    "platformAutomerge": false
+  }]
+}
