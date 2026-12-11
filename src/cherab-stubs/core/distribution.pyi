@@ -228,15 +228,19 @@ class GenericDistribution(DistributionFunction):
 
     .. code-block:: pycon
 
+       >>> from math import exp
+       >>> from raysect.core import Vector3D
        >>> from cherab.core import GenericDistribution
-       >>> from cherab.core.math import Function6D, Function3D, VectorFunction3D
        >>>
-       >>> # Setup distribution for a slab of plasma in thermodynamic equilibrium
-       >>> phase_space_density = Function6D(lambda x, y, z, vx, vy, vz: 1E17 * exp(-(vx**2 + vy**2 + vz**2) / (2 * 1)))
-       >>> density = Function3D(lambda x, y, z: 1E17)
-       >>> temperature = Function3D(lambda x, y, z: 1)
-       >>> velocity = VectorFunction3D(lambda x, y, z: Vector3D(0, 0, 0))
-       >>> d0_distribution = GenericDistribution(phase_space_density, density, temperature, velocity)
+       >>> # Set up a distribution for a slab of plasma in thermodynamic equilibrium.
+       >>> d0_distribution = GenericDistribution(
+       ...     phase_space_density=lambda x, y, z, vx, vy, vz: 1e17 * exp(-(vx**2 + vy**2 + vz**2) / 2),
+       ...     density=lambda x, y, z: 1e17,
+       ...     temperature=lambda x, y, z: 1.0,
+       ...     velocity=lambda x, y, z: Vector3D(0, 0, 0),
+       ... )
+       >>> d0_distribution(0, 0, 0, 0, 0, 0)
+       1e+17
     """
 
     _phase_space_density: Function6D
